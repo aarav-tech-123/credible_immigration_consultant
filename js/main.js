@@ -439,8 +439,9 @@
               <p class="eyebrow">Overview</p>
               <h2>${s.title}</h2>
               <p class="lead">${s.lead}</p>
-              <h3 class="h3-serif">What's included</h3>
+              <h3 class="h3-serif">${s.includesTitle || "What's included"}</h3>
               <ul class="check-list">${s.includes.map((i) => `<li>${ic("check")}<span>${i}</span></li>`).join("")}</ul>
+              ${s.includesNote ? `<p>${s.includesNote}</p>` : ""}
               <a class="btn btn--gold" href="contact.html?program=${s.id === "business" ? "business" : "general"}">${s.soon ? "Ask a Question" : "Book a Consultation"} ${ic("arrow-right")}</a>
             </div>
             <div class="reveal"><div class="frame frame--wide frame--gold"><img src="${U(s.image, 1100)}" alt="${s.title}" loading="lazy" decoding="async" data-parallax="0.05"></div></div>
@@ -454,8 +455,14 @@
         </section>
         <section class="section">
           <div class="container container--narrow">
-            <div class="section__head section__head--center reveal"><p class="eyebrow eyebrow--center">How it works</p><h2>A calm, clear process</h2></div>
+            <div class="section__head section__head--center reveal"><p class="eyebrow eyebrow--center">How it works</p><h2>${s.stepsTitle || "A calm, clear process"}</h2></div>
             <ol class="steps" data-stagger>${s.steps.map((st, i) => `<li class="steps__item"><span class="steps__num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><div><h3>${st.t}</h3><p>${st.d}</p></div></li>`).join("")}</ol>
+            ${s.stepsNote ? `<p class="steps-note reveal">${s.stepsNote}</p>` : ""}
+            ${s.keyThings ? `
+            <div class="key-things reveal">
+              <h2>${s.keyThings.title}</h2>
+              <ul class="check-list check-list--card">${s.keyThings.items.map((i) => `<li>${ic("check")}<span>${i}</span></li>`).join("")}</ul>
+            </div>` : ""}
           </div>
         </section>
         <section class="section section--stone">
@@ -657,7 +664,9 @@
 
     const label = { pr: "PR", study: "Study", visitor: "Visitor" }[p.category] || "";
     const title = `${programTitle(p)} – ${c.name}${label ? " " + label : ""} | ${site.brand}`;
-    const desc = `${p.short}. ${p.overview.split(". ")[0]}.`;
+    /* **text** in data.js renders as bold */
+    const rich = (s) => s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+    const desc = `${p.short}. ${p.overview.replace(/\*\*/g, "").split(". ")[0]}.`;
     document.title = title;
     [['meta[name="description"]', desc], ['meta[property="og:title"]', title], ['meta[property="og:description"]', desc], ['meta[property="og:image"]', p.heroImage]]
       .forEach(([sel, v]) => { const m = $(sel); if (m) m.setAttribute("content", v); });
@@ -677,18 +686,34 @@
         </div>
       </section>
       <nav class="subnav" aria-label="On this page"><div class="container subnav__in">
-        <a href="#overview">Overview</a><a href="#eligibility">Eligibility</a><a href="#process">Process</a><a href="#documents">Documents</a><a href="#faq">FAQ</a>
+        <a href="#overview">Overview</a>${p.categories ? `<a href="#categories">${p.categories.eyebrow}</a>` : ""}<a href="#eligibility">Eligibility</a><a href="#process">Process</a><a href="#documents">Documents</a><a href="#faq">FAQ</a>
       </div></nav>
       <section class="section">
         <div class="container program-layout">
           <div class="program-main">
             <div class="block reveal" id="overview">
-              <p class="eyebrow">Overview</p><h2>About ${p.title}</h2><p>${p.overview}</p>
+              <p class="eyebrow">Overview</p><h2>${p.overviewHeading || `About ${p.title}`}</h2><p>${rich(p.overview)}</p>
             </div>
+            ${p.categories ? `
+            <div class="block reveal" id="categories">
+              <p class="eyebrow">${p.categories.eyebrow}</p><h2>${p.categories.title}</h2>
+              <ol class="num-list">${p.categories.items.map((i) => `<li>${i}</li>`).join("")}</ol>
+              <p>${p.categories.note}</p>
+            </div>` : ""}
+            ${p.eligibilityTable ? `
+            <div class="block reveal" id="eligibility">
+              <h2>Eligibility</h2>
+              <div class="table-wrap" tabindex="0" role="region" aria-label="Eligibility">
+                <table class="data-table">
+                  <thead><tr>${p.eligibilityTable.columns.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead>
+                  <tbody>${p.eligibilityTable.rows.map(([head, ...cells]) => `<tr><th scope="row">${rich(head)}</th>${cells.map((t) => `<td>${rich(t)}</td>`).join("")}</tr>`).join("")}</tbody>
+                </table>
+              </div>
+            </div>` : `
             <div class="block reveal" id="eligibility">
               <p class="eyebrow">Eligibility</p><h2>Who it's for</h2>
               <ul class="icon-list">${p.eligibility.map((e) => `<li><span class="icon-list__icon">${ic("check")}</span><span>${e}</span></li>`).join("")}</ul>
-            </div>
+            </div>`}
             <div class="block" id="process">
               <div class="reveal"><p class="eyebrow">Process</p><h2>Step by step</h2></div>
               <ol class="steps" data-stagger>${p.steps.map((s, i) => `

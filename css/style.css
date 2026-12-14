@@ -578,6 +578,16 @@ section > .container > .center { margin-top: var(--s4); }
 .steps__item h3 { margin: 4px 0 6px; font-size: 1.3rem; }
 .steps__item p { color: var(--muted); }
 .check-list--cols { grid-template-columns: 1fr; }
+.num-list { list-style: decimal; padding-left: 1.5em; margin-bottom: var(--s3); display: grid; gap: 8px; }
+.table-wrap { overflow-x: auto; background: var(--white); border: var(--hairline); border-radius: var(--r-md); }
+.data-table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: .9375rem; }
+.data-table th, .data-table td { padding: 14px 16px; text-align: left; vertical-align: top; border-bottom: var(--hairline); }
+.data-table thead th { background: var(--stone); font-weight: 600; }
+.data-table tbody th { font-weight: 400; }
+.data-table tbody tr:last-child > * { border-bottom: 0; }
+.steps-note { margin-top: var(--s4); text-align: center; color: var(--muted); }
+.key-things { margin-top: var(--s8); }
+.key-things h2 { margin-bottom: var(--s3); text-align: center; }
 .notice { display: flex; gap: 16px; align-items: flex-start; margin-bottom: var(--s8); padding: var(--s3); background: var(--stone); border-left: 3px solid var(--gold); border-radius: var(--r-md); }
 .notice > svg, .notice > i { margin-top: 4px; color: var(--gold-deep); }
 .notice p { font-size: .9375rem; }

@@ -98,28 +98,38 @@ const services = [
     anchor: "study",
     href: "study-visa.html",
     image: "photo-1523050854058-8df90110c9f1",
-    lead: "A student application succeeds when your course, finances and future plans form one clear story. I help you build that story and support it with the right evidence.",
+    lead: "A Study Visa is more than just permission to study overseas — it is your first step toward a brighter, more secure future. Whether you dream of top universities, global career prospects, or personal growth, the right guidance makes the journey smooth and successful.",
+    includesTitle: "Why a Study Visa Matters",
     includes: [
-      "Course and institution guidance",
-      "Study plan or statement of purpose review",
-      "Proof of funds planning",
-      "Complete student application preparation",
-      "Advice on work rights and pathways after study"
+      "Access to world-ranked universities and modern education systems",
+      "International exposure and multicultural experience",
+      "Better career opportunities and higher earning potential",
+      "Possibility of post-study work visas and long-term settlement pathways (country-dependent)",
+      "Personal growth, independence, and global networking",
+      "Skill development that is valued worldwide"
     ],
+    includesNote: "Studying abroad doesn’t just give you a degree — it gives you a competitive edge, global perspective, and the confidence to build the life you want.",
+    stepsTitle: "Few Simple Steps to Get Your Study Visa",
     steps: [
-      {
-        "t": "Choose your path",
-        "d": "We match your goals with suitable courses, institutions and countries."
-      },
-      {
-        "t": "Build your file",
-        "d": "Offer letters, funds and your written statement are prepared together."
-      },
-      {
-        "t": "Apply with confidence",
-        "d": "Your application is reviewed in full before it is submitted."
-      }
+      { t: "Choose Your Destination & Course", d: "Select the right country, university, and program based on your goals, budget, and career plans." },
+      { t: "Secure University Admission", d: "Prepare and submit a strong application (academic documents, SOP, LORs, English test scores). Receive your Letter of Acceptance / Offer Letter." },
+      { t: "Prepare Visa Documents", d: "Gather required documents: passport, acceptance letter, financial proof, academic transcripts, English proficiency results, medicals (if needed), and statement of purpose." },
+      { t: "Submit Study Visa Application", d: "Complete the online application, pay fees, and submit biometrics if required." },
+      { t: "Attend Interview / Biometrics (if applicable)", d: "Prepare thoroughly and attend any required interview or biometrics appointment." },
+      { t: "Receive Visa Decision & Travel", d: "Once approved, arrange travel, accommodation, and pre-departure preparation." }
     ],
+    stepsNote: "Every student’s case is unique. Our experts guide you at each stage to maximize approval chances.",
+    keyThings: {
+      title: "Key Things Students Should Know",
+      items: [
+        "Eligibility criteria (age, academic background, financial capacity, English proficiency)",
+        "Financial proof requirements (tuition + living expenses)",
+        "Genuine Temporary Entrant / Intent to study requirements",
+        "Processing times (vary by country)",
+        "Importance of a strong Statement of Purpose",
+        "Post-study work options in popular destinations"
+      ]
+    },
     faqs: [
       {
         "q": "Can I work while studying?",
@@ -243,8 +253,50 @@ const countries = {
         title: "Express Entry",
         short: "Fast-track PR for skilled workers",
         heroImage: U("photo-1559511260-66a654ae982a", 1920),
+        overviewHeading: "Express Entry",
         overview:
-          "Express Entry is the federal system Canada uses to manage applications for permanent residence from skilled workers. You create an online profile and receive a ranking score. Candidates with the strongest profiles are invited to apply in regular draws. Because the system is competitive, the quality and accuracy of your profile matter as much as your qualifications.",
+          "Express Entry is Canada’s primary application management system governing economic immigration for skilled foreign nationals. Administered by Immigration, Refugees and Citizenship Canada (IRCC), the system processes permanent residency applications under three federal statutory programs: the **Federal Skilled Worker Program (FSWP)**, the **Canadian Experience Class (CEC)**, and the **Federal Skilled Trades Program (FSTP)**.",
+        categories: {
+          eyebrow: "Current Categories",
+          title: "Express Entry categories",
+          items: [
+            "French-language proficiency",
+            "Healthcare and social services occupations",
+            "Science, Technology, Engineering and Math (STEM) occupations",
+            "Trade occupations",
+            "Education occupations",
+            "Transport occupations",
+            "Physicians with Canadian work experience",
+            "Senior managers with Canadian work experience",
+            "Researchers with Canadian work experience",
+            "Skilled military recruits"
+          ],
+          note: "Category-based rounds are intended to supplement other round types to meet the identified economic goal."
+        },
+        /* Shown on the program page in place of the bullet list below */
+        eligibilityTable: {
+          columns: ["Program", "Work Experience", "Language Proficiency", "Education & Other Requirements"],
+          rows: [
+            [
+              "**Federal Skilled Worker Program (FSWP)**",
+              "At least **1 year** of continuous full-time (or equivalent part-time) skilled work in **TEER 0, 1, 2, or 3** within the last 10 years.",
+              "Minimum **CLB/NCLC 7** across all four abilities (reading, writing, speaking, listening).",
+              "Canadian secondary/post-secondary credential or an Educational Credential Assessment (ECA), plus a minimum score of **67/100** on the FSWP six-factor selection grid."
+            ],
+            [
+              "**Canadian Experience Class (CEC)**",
+              "At least **1 year** of skilled work experience in Canada in **TEER 0, 1, 2, or 3** within the last 3 years.",
+              "**CLB/NCLC 7** for TEER 0 or 1 jobs; **CLB/NCLC 5** for TEER 2 or 3 jobs.",
+              "No minimum education requirement (though education earns CRS ranking points)."
+            ],
+            [
+              "**Federal Skilled Trades Program (FSTP)**",
+              "At least **2 years** of full-time (or equivalent part-time) work experience in an eligible skilled trade within the last 5 years.",
+              "**CLB/NCLC 5** for speaking and listening; **CLB/NCLC 4** for reading and writing.",
+              "Must hold either a valid **1-year full-time job offer** or a **Certificate of Qualification** issued by a Canadian provincial/territorial authority."
+            ]
+          ]
+        },
         eligibility: [
           "Skilled work experience in an eligible occupation, or Canadian experience",
           "Language test results (English or French) at the required level",
