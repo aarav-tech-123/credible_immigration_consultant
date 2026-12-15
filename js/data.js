@@ -550,6 +550,191 @@ const programTitle = (p) =>
 /* --------------------------------------------------------------------------
    4. Study destinations (flag tiles on the Services page)
    -------------------------------------------------------------------------- */
+/* Visitor-visa-only destinations (America and Europe), shown with full details on visitor-visa.html.
+   Add an object here to add a country. General guidance only; rules vary by nationality and change often. */
+const visitorDestinations = [
+  {
+    "id": "usa",
+    "name": "USA",
+    "flag": "🇺🇸",
+    "region": "America",
+    "visa": "B-1 (business) / B-2 (tourism and family visits) visitor visa",
+    "stay": "Usually up to 6 months per entry; the border officer decides the exact period on arrival",
+    "apply": "Complete the online DS-160 form, pay the visa fee, then book and attend an interview at a US embassy or consulate.",
+    "processing": "Interview wait times vary widely by city and time of year, so check the current wait before you plan.",
+    "documents": [
+      "Passport valid for the period of your stay",
+      "DS-160 confirmation page and visa fee receipt",
+      "One photograph that meets US requirements",
+      "Bank statements and proof of income",
+      "Employment letter, business or property records showing ties to home",
+      "Trip itinerary and any invitation letter"
+    ],
+    "note": "Officers must be satisfied that you intend to return home, so strong ties and a clear purpose matter most.",
+    "image": "photo-1534430480872-3498386e7856"
+  },
+  {
+    "id": "mexico",
+    "name": "Mexico",
+    "flag": "🇲🇽",
+    "region": "America",
+    "visa": "Visitor entry (tourism) with a Multiple Migratory Form (FMM); some nationalities need a visa first",
+    "stay": "Up to 180 days, set by the immigration officer at entry",
+    "apply": "Check whether your passport needs a visa. If it does, apply at a Mexican consulate. Some travellers who hold a valid visa or residence for certain countries may enter without a separate Mexican visa.",
+    "processing": "Varies by consulate. If no visa is needed, the FMM is completed on arrival or online.",
+    "documents": [
+      "Passport valid for the whole stay",
+      "Return or onward ticket",
+      "Hotel booking or address in Mexico",
+      "Bank statements and proof of income",
+      "Employment or business letter",
+      "Existing visa or residence card, if you are relying on it"
+    ],
+    "note": "Entry rules change by nationality, so confirm yours before booking flights.",
+    "image": "photo-1518105779142-d975f22f1b0a"
+  },
+  {
+    "id": "brazil",
+    "name": "Brazil",
+    "flag": "🇧🇷",
+    "region": "America",
+    "visa": "Tourist visitor visa (VIVIS) or e-visa, depending on nationality",
+    "stay": "Generally up to 90 days, which can often be extended, with a total of up to 180 days in a 12-month period",
+    "apply": "Many nationalities need a visa. Where an e-visa is offered, you apply online. Otherwise apply at a Brazilian consulate.",
+    "processing": "Varies by route and consulate, so allow several weeks.",
+    "documents": [
+      "Passport valid for at least 6 months",
+      "Completed online visa application and photograph",
+      "Return or onward ticket",
+      "Hotel booking or invitation letter",
+      "Bank statements and proof of income",
+      "Yellow fever vaccination certificate where required"
+    ],
+    "note": "Rules depend on your passport, so we first confirm which route applies to you.",
+    "image": "photo-1483729558449-99ef09a8c325"
+  },
+  {
+    "id": "uk",
+    "name": "United Kingdom",
+    "flag": "🇬🇧",
+    "region": "Europe",
+    "visa": "Standard Visitor visa",
+    "stay": "Usually up to 6 months; work is not permitted",
+    "apply": "Apply online, pay the fee and book an appointment at a visa application centre to give your fingerprints and photograph.",
+    "processing": "Decisions are often made within around 3 weeks of your appointment, but this varies.",
+    "documents": [
+      "Passport valid for the whole visit",
+      "Completed online application and appointment confirmation",
+      "Bank statements for the last 6 months",
+      "Proof of employment, business or study",
+      "Accommodation details and travel plans",
+      "Invitation letter if staying with family or friends"
+    ],
+    "note": "Some nationalities can visit without a visa but need an Electronic Travel Authorisation (ETA). Check which applies to you.",
+    "image": "photo-1513635269975-59663e0ac1ad"
+  },
+  {
+    "id": "ireland",
+    "name": "Ireland",
+    "flag": "🇮🇪",
+    "region": "Europe",
+    "visa": "Short-stay (Type C) visit visa",
+    "stay": "Up to 90 days",
+    "apply": "Complete the online application, then submit your signed summary form and documents with your passport and biometrics, as directed.",
+    "processing": "Usually several weeks, so apply well before you travel.",
+    "documents": [
+      "Passport valid for the whole stay",
+      "Signed application summary and photographs",
+      "Bank statements and proof of income",
+      "Letter from your employer or place of study",
+      "Accommodation and travel itinerary",
+      "Invitation letter if visiting family or friends"
+    ],
+    "note": "Ireland is not part of the Schengen Area, and a Schengen visa does not cover it.",
+    "image": "photo-1590089415225-401ed6f9db8e"
+  },
+  {
+    "id": "france",
+    "name": "France",
+    "flag": "🇫🇷",
+    "region": "Europe",
+    "visa": "Schengen short-stay visa (Type C)",
+    "stay": "Up to 90 days in any 180-day period, across the whole Schengen Area",
+    "apply": "Apply at the France embassy, consulate or its visa application centre. If you visit several Schengen countries, apply to the one where you will spend the most time. Applications can usually be made up to 6 months before travel.",
+    "processing": "Often around 15 days, but it can take up to 45 days in some cases, so apply well ahead.",
+    "documents": [
+      "Passport valid beyond your planned stay, with recent blank pages",
+      "Completed and signed visa application form and photographs",
+      "Travel insurance covering medical costs of at least €30,000",
+      "Flight reservation and accommodation bookings or an invitation letter",
+      "Bank statements and proof of income",
+      "Employment, business or study letter showing ties to your home country"
+    ],
+    "note": "France issues the Schengen visa. Make sure your itinerary, insurance and funds all tell the same story.",
+    "image": "photo-1502602898657-3e91760cbb34"
+  },
+  {
+    "id": "germany",
+    "name": "Germany",
+    "flag": "🇩🇪",
+    "region": "Europe",
+    "visa": "Schengen short-stay visa (Type C)",
+    "stay": "Up to 90 days in any 180-day period, across the whole Schengen Area",
+    "apply": "Apply at the Germany embassy, consulate or its visa application centre. If you visit several Schengen countries, apply to the one where you will spend the most time. Applications can usually be made up to 6 months before travel.",
+    "processing": "Often around 15 days, but it can take up to 45 days in some cases, so apply well ahead.",
+    "documents": [
+      "Passport valid beyond your planned stay, with recent blank pages",
+      "Completed and signed visa application form and photographs",
+      "Travel insurance covering medical costs of at least €30,000",
+      "Flight reservation and accommodation bookings or an invitation letter",
+      "Bank statements and proof of income",
+      "Employment, business or study letter showing ties to your home country"
+    ],
+    "note": "Germany issues the Schengen visa. A clear purpose, a consistent itinerary and sufficient funds are important.",
+    "image": "photo-1560969184-10fe8719e047"
+  },
+  {
+    "id": "italy",
+    "name": "Italy",
+    "flag": "🇮🇹",
+    "region": "Europe",
+    "visa": "Schengen short-stay visa (Type C)",
+    "stay": "Up to 90 days in any 180-day period, across the whole Schengen Area",
+    "apply": "Apply at the Italy embassy, consulate or its visa application centre. If you visit several Schengen countries, apply to the one where you will spend the most time. Applications can usually be made up to 6 months before travel.",
+    "processing": "Often around 15 days, but it can take up to 45 days in some cases, so apply well ahead.",
+    "documents": [
+      "Passport valid beyond your planned stay, with recent blank pages",
+      "Completed and signed visa application form and photographs",
+      "Travel insurance covering medical costs of at least €30,000",
+      "Flight reservation and accommodation bookings or an invitation letter",
+      "Bank statements and proof of income",
+      "Employment, business or study letter showing ties to your home country"
+    ],
+    "note": "Italy issues the Schengen visa. Book appointments early, as demand is high in peak travel months.",
+    "image": "photo-1523906834658-6e24ef2386f9"
+  },
+  {
+    "id": "spain",
+    "name": "Spain",
+    "flag": "🇪🇸",
+    "region": "Europe",
+    "visa": "Schengen short-stay visa (Type C)",
+    "stay": "Up to 90 days in any 180-day period, across the whole Schengen Area",
+    "apply": "Apply at the Spain embassy, consulate or its visa application centre. If you visit several Schengen countries, apply to the one where you will spend the most time. Applications can usually be made up to 6 months before travel.",
+    "processing": "Often around 15 days, but it can take up to 45 days in some cases, so apply well ahead.",
+    "documents": [
+      "Passport valid beyond your planned stay, with recent blank pages",
+      "Completed and signed visa application form and photographs",
+      "Travel insurance covering medical costs of at least €30,000",
+      "Flight reservation and accommodation bookings or an invitation letter",
+      "Bank statements and proof of income",
+      "Employment, business or study letter showing ties to your home country"
+    ],
+    "note": "Spain issues the Schengen visa. Applications must show clear accommodation, insurance and enough funds for your stay.",
+    "image": "photo-1543783207-ec64e4d95325"
+  }
+]
+
 const studyDestinations = [
   { id: "canada", name: "Canada", flag: "🇨🇦", note: "Colleges, universities and work-experience pathways." },
   { id: "australia", name: "Australia", flag: "🇦🇺", note: "Highly ranked institutions and a vibrant student life." },

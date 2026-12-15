@@ -319,7 +319,7 @@
     return [
       ["Permanent Residency", pr],
       ["Study Visa", studyDestinations.map((d) => ({ id: "study-" + d.id, label: `Study – ${d.name}` }))],
-      ["Visitor Visa", countryEntries().map(([k, c]) => ({ id: "visitor-" + k, label: `Visitor Visa – ${c.name}` }))],
+      ["Visitor Visa", [...countryEntries().map(([k, c]) => ({ id: "visitor-" + k, label: `Visitor Visa – ${c.name}` })), ...visitorDestinations.map((d) => ({ id: "visitor-" + d.id, label: `Visitor Visa – ${d.name}` }))]],
       ["Other", [
         { id: "business", label: "Business Visa (coming soon)" },
         { id: "diy-review", label: "DIY File Review" },
@@ -409,13 +409,38 @@
         </article>`).join("")}</div>`;
     },
     "services-visitor": (el) => {
-      el.innerHTML = `<div class="grid grid--2" data-stagger>${countryEntries().map(([k, c]) => `
-        <article class="card program">
-          <h4><span aria-hidden="true">${c.flag}</span> Visitor Visa – ${c.name}</h4>
-          <p>${c.visitor.desc}</p>
-          <ul class="check-list">${c.visitor.points.slice(0, 4).map((e) => `<li>${ic("check")}<span>${e}</span></li>`).join("")}</ul>
-          <a class="btn btn--dark btn--sm" href="contact.html?program=visitor-${k}">Enquire Now ${ic("arrow-right")}</a>
-        </article>`).join("")}</div>`;
+      const media = (img, flag, title) => `
+          <div class="visa-card__media">
+            <img src="${img}" alt="${title}" loading="lazy" decoding="async">
+            <span class="visa-card__flag" aria-hidden="true">${flag}</span>
+            <h4 class="visa-card__title">${title}</h4>
+          </div>`;
+      const home = countryEntries().map(([k, c]) => `
+        <article class="card visa-card">${media(c.cardImage, c.flag, "Visitor Visa – " + c.name)}
+          <div class="visa-card__body">
+            <p>${c.visitor.desc}</p>
+            <ul class="check-list">${c.visitor.points.slice(0, 4).map((e) => `<li>${ic("check")}<span>${e}</span></li>`).join("")}</ul>
+            <a class="btn btn--dark btn--sm" href="contact.html?program=visitor-${k}">Enquire Now ${ic("arrow-right")}</a>
+          </div>
+        </article>`).join("");
+      const dest = (d) => `
+        <article class="card visa-card">${media(U(d.image, 900), d.flag, "Visitor Visa – " + d.name)}
+          <div class="visa-card__body">
+            <dl class="visa-facts">
+              <div><dt>Visa type</dt><dd>${d.visa}</dd></div>
+              <div><dt>Permitted stay</dt><dd>${d.stay}</dd></div>
+              <div><dt>How to apply</dt><dd>${d.apply}</dd></div>
+              <div><dt>Processing</dt><dd>${d.processing}</dd></div>
+            </dl>
+            <p class="visa-info__label">Typical documents</p>
+            <ul class="check-list">${d.documents.map((e) => `<li>${ic("check")}<span>${e}</span></li>`).join("")}</ul>
+            <p class="visa-info__note">${d.note}</p>
+            <a class="btn btn--dark btn--sm" href="contact.html?program=visitor-${d.id}">Enquire Now ${ic("arrow-right")}</a>
+          </div>
+        </article>`;
+      el.innerHTML = `<div class="grid grid--2" data-stagger>${home}</div>${["America", "Europe"].map((region) => `
+        <h3 class="group-title visitor-region">${region}</h3>
+        <div class="grid grid--2" data-stagger>${visitorDestinations.filter((d) => d.region === region).map(dest).join("")}</div>`).join("")}`;
     },
     "service-page": (el) => {
       const s = services.find((x) => x.id === el.dataset.service);
@@ -424,7 +449,7 @@
       const headings = {
         pr: ["Programs", "Permanent residency programs by country"],
         study: ["Destinations", "Where would you like to study?"],
-        visitor: ["Visitor visas", "Visiting Canada or Australia"],
+        visitor: ["Visitor visas", "Where would you like to visit?"],
         business: ["Coming soon", "Register your interest"]
       }[s.id];
       const main = s.id === "pr" ? sub("services-pr")
@@ -501,7 +526,7 @@
       const key = pre && pre.startsWith("visitor-") ? pre.slice(8) : pre && pre.startsWith("study-") ? pre.slice(6) : null;
       const owner = countryEntries().find(([, c]) => c.programs.some((p) => p.id === pre));
       const csel = $("#c-country", el);
-      const guess = key && countries[key] ? key : owner ? owner[0] : "";
+      const guess = key && countries[key] ? key : owner ? owner[0] : key && visitorDestinations.some((d) => d.id === key) ? "other" : "";
       if (guess && csel) csel.value = guess;
     },
     "home-contact-form": (el) => {
@@ -1167,6 +1192,62 @@
     });
   }
 
+  /* Contact pop-up: opens once the page has loaded and the visitor has scrolled a little.
+     Shown on every page load (not on the contact page, which already has the form). */
+  function initContactPopup() {
+    const SCROLL_TRIGGER = 120; // px scrolled before the pop-up appears
+    const FALLBACK_MS = 6000; // also opens after this long if the visitor has not scrolled
+    if (page === "contact") return;
+
+    const groups = programGroups().map(([label, list]) => `<optgroup label="${label}">${list.map((o) => `<option value="${o.id}">${o.label}</option>`).join("")}</optgroup>`).join("");
+    const dlg = document.createElement("dialog");
+    dlg.className = "modal modal--contact";
+    dlg.setAttribute("aria-labelledby", "popupTitle");
+    dlg.innerHTML = `
+      <button class="modal__close" type="button" aria-label="Close contact form">${ic("x")}</button>
+      <div class="modal__body">
+        <p class="eyebrow">Let's talk</p>
+        <h2 id="popupTitle">Get in touch</h2>
+        <p class="modal__lead">Tell me about your plans and I will reply within one working day.</p>
+        <form class="form" data-form data-success-title="Thank you. Your message is on its way." data-success-text="I read every enquiry personally and will reply within one working day." novalidate>
+          <div class="form__body">
+            <input type="hidden" name="_subject" value="New website enquiry (pop-up)">
+            ${fText("p-name", "full_name", "Full name", { ac: "name" })}
+            ${fText("p-email", "email", "Email address", { type: "email", ac: "email" })}
+            ${fPhone("p-phone")}
+            ${fSelect("p-program", "service", "Service of interest", selectOptions("Select a service", groups))}
+            ${fCheck("p-consent", "consent", consentText)}
+            <p class="form__status" role="alert" aria-live="assertive"></p>
+            <button class="btn btn--gold btn--block" type="submit"><span class="btn__label">Send Enquiry</span>${ic("arrow-right")}</button>
+          </div>
+        </form>
+      </div>`;
+    document.body.appendChild(dlg);
+
+    let shown = false;
+    const show = () => {
+      if (shown) return;
+      const busy = document.querySelector("dialog[open], #mobileMenu.is-open");
+      if (busy) return; // try again on the next scroll
+      shown = true;
+      window.removeEventListener("scroll", onScroll);
+      clearTimeout(fallback);
+      dlg.showModal();
+      document.body.classList.add("no-scroll");
+    };
+    let fallback;
+    const onScroll = () => { if (window.scrollY > SCROLL_TRIGGER) show(); };
+    dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target.closest(".modal__close")) dlg.close(); });
+    dlg.addEventListener("close", () => document.body.classList.remove("no-scroll"));
+
+    const arm = () => {
+      window.addEventListener("scroll", onScroll, { passive: true });
+      fallback = setTimeout(show, FALLBACK_MS);
+      onScroll(); // already scrolled (e.g. restored position)
+    };
+    if (document.readyState === "complete") arm(); else window.addEventListener("load", arm, { once: true });
+  }
+
   /* Broken-image fallback: reveals the navy gradient frame */
   function initImageFallback() {
     document.addEventListener("error", (e) => {
@@ -1192,6 +1273,7 @@
   initNews();
   initNewsModal();
   initDropzone();
+  initContactPopup();
   initForms();
   icons();
 

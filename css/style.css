@@ -715,6 +715,10 @@ textarea.field__input { min-height: 140px; resize: vertical; padding-top: 28px; 
 .modal__media img { width: 100%; height: 100%; object-fit: cover; }
 .modal__body { padding: var(--s5) var(--s4) var(--s6); }
 .modal__body h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 14px 0 var(--s3); }
+.modal--contact { width: min(520px, calc(100% - 32px)); }
+.modal--contact .modal__body { padding: var(--s5) var(--s3) var(--s4); }
+.modal--contact .modal__body h2 { margin: 6px 0 8px; }
+.modal__lead { color: var(--muted); margin-bottom: var(--s3); }
 .modal__note { margin: var(--s3) 0 !important; font-size: .8125rem; color: var(--muted); padding-top: var(--s2); border-top: var(--hairline); }
 
 /* ---------- 10. FOOTER & FLOATING UI ---------- */
@@ -854,7 +858,7 @@ h1, h2, h3, h4 { font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
 h1 em, .hero__title em { font-style: normal; color: var(--gold); }
 blockquote, .slide blockquote, .testi-card blockquote, .banner__subtitle, .signature { font-style: normal; }
 .signature { font-weight: 600; font-size: 1.6rem; border-bottom-width: 2px; }
-.grain::after, .topo, .footer__word { display: none; }
+.grain::after, .footer__word { display: none; }
 .topo, .section--stone.topo, .section--ink.topo, .cta-band.topo { background-image: none; }
 
 /* Eyebrows: plain small label, no rule */
@@ -1033,3 +1037,131 @@ html { scrollbar-color: #9CA3AF #F3F4F6; }
 .contact__info .info-list a,
 .contact__info .hours dt,
 .contact__info .hours dd { color: #ffff; }
+
+
+/* ==========================================================================
+   RESPONSIVE HARDENING: every device, from 320px phones to wide monitors
+   ========================================================================== */
+
+/* Grid children may shrink below their content width (prevents sideways scroll) */
+.split > *, .hero__in > *, .program-layout > *, .contact > *, .book > *, .trust__in > *, .cta-band__in > *,
+.footer__grid > *, .form__row > *, .grid > *, .why > *, .facts > *, .licences > * { min-width: 0; }
+.split, .contact, .footer__grid, .form__row, .why, .licences, .hero__in, .program-layout { grid-template-columns: minmax(0, 1fr); }
+.field--phone .field__input { min-width: 0; flex: 1 1 auto; width: auto; }
+h1, h2, h3, h4, p, li, a, dd, dt, label, blockquote { overflow-wrap: break-word; }
+.logo { min-width: 0; max-width: 100%; }
+.logo__text { min-width: 0; }
+.footer__brand .logo__name { overflow-wrap: anywhere; }
+video, iframe, table { max-width: 100%; }
+
+@media (min-width: 600px) {
+  .form__row, .why, .licences { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 768px) {
+  .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cta-band__in { grid-template-columns: 1.4fr 1fr; }
+}
+@media (min-width: 900px) {
+  .split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .split--wide { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
+  .split--wide.split--flip { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); }
+  .hero__in { grid-template-columns: minmax(0, 1.4fr) minmax(0, .8fr); }
+  .why { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .contact { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .trust__in { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
+}
+@media (min-width: 1000px) {
+  .program-layout { grid-template-columns: minmax(0, 1fr) 360px; }
+}
+@media (min-width: 1200px) {
+  .footer__grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr); }
+}
+
+/* Tablets and small laptops: keep the burger menu until there is room for the full bar */
+@media (min-width: 1200px) and (max-width: 1320px) {
+  .nav__link { padding-inline: 7px; font-size: .8125rem; }
+  .nav__link::after { left: 7px; right: 7px; }
+}
+
+/* Large monitors */
+@media (min-width: 1920px) {
+  :root { --container: 1400px; }
+}
+
+/* Small phones (360px and below) */
+@media (max-width: 399px) {
+  :root { --gutter: 18px; }
+  .logo__mark { width: 36px; height: 36px; font-size: 1rem; }
+  .logo__name { font-size: 1.05rem; }
+  .logo__sub { letter-spacing: .16em; }
+  .topbar__note { font-size: .6875rem; min-width: 0; }
+  .topbar__note span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hero__title { font-size: clamp(2.2rem, 11vw, 2.8rem); }
+  .banner h1 { font-size: clamp(2rem, 9.5vw, 2.4rem); }
+  h2 { font-size: clamp(1.7rem, 8vw, 2rem); }
+  .stat__label { font-size: .625rem; letter-spacing: .08em; }
+  .mobile__link { font-size: 1.35rem; }
+  .group-title { font-size: 1.5rem; }
+  .form-card, .contact__info { padding-inline: var(--s2); }
+  .country-card__body { padding: var(--s3); }
+}
+
+/* Short landscape screens (phones turned sideways) */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero { min-height: 0; padding-top: calc(var(--topbar-h) + var(--nav-h) + 24px); padding-bottom: 32px; }
+  .banner, .banner--tall { min-height: 0; }
+  .mobile__link { padding: 10px 0; font-size: 1.25rem; }
+}
+
+/* Dialogs: never taller than the visible viewport (mobile browser bars included) */
+.modal { max-height: 90vh; max-height: 90dvh; }
+@media (max-width: 599px) {
+  .modal, .modal--contact { width: calc(100% - 20px); }
+  .modal__body, .modal--contact .modal__body { padding: var(--s4) var(--s2) var(--s3); }
+}
+
+/* Touch screens: comfortable tap targets, no hover-only movement */
+@media (pointer: coarse) {
+  .btn { min-height: 48px; }
+  .social a { width: 44px; height: 44px; }
+  .footer__links a, .footer__sub a { padding-block: 8px; }
+  .subnav a { min-height: 44px; }
+  .acc__btn { min-height: 56px; }
+}
+@media (hover: none) {
+  .card:hover, .flag-tile:hover, .country-card:hover { translate: none; }
+}
+
+/* Long unbroken strings (email addresses) and form groups */
+.info-list li, .footer__contact li { min-width: 0; }
+.info-list li > span, .footer__contact li > span, .info-list a, .footer__contact a { min-width: 0; overflow-wrap: anywhere; }
+fieldset { min-width: 0; max-width: 100%; }
+.radios__row { flex-wrap: wrap; }
+.form__body { grid-template-columns: minmax(0, 1fr); }
+
+.visitor-region { margin-top: var(--s8); }
+
+.visa-facts { display: grid; gap: 12px; margin: var(--s2) 0 var(--s3); }
+.visa-facts dt { font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-deep); }
+.visa-facts dd { margin: 2px 0 0; color: var(--text); font-size: .9375rem; }
+.visa-info__label { margin: 0 0 8px; font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-deep); }
+.visa-info__note { margin: var(--s2) 0 var(--s3); padding: 12px 14px; background: var(--stone); border-left: 3px solid var(--gold); border-radius: var(--r-md); font-size: .875rem; color: var(--muted); }
+.visa-info .btn { align-self: flex-start; margin-top: auto; }
+
+/* Visitor visa cards with photo header */
+.visa-card { padding: 0; }
+.visa-card__media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: linear-gradient(135deg, var(--ink-soft), var(--ink)); }
+.visa-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+.visa-card:hover .visa-card__media img { transform: scale(1.05); }
+.visa-card__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17, 24, 39, 0) 35%, rgba(17, 24, 39, .85) 100%); }
+.visa-card__flag { position: absolute; z-index: 1; top: 14px; left: 14px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; font-size: 1.5rem; line-height: 1; box-shadow: var(--shadow-md); }
+.visa-card__title { position: absolute; z-index: 1; left: 18px; right: 18px; bottom: 14px; margin: 0; color: #fff; font-size: 1.35rem; }
+.visa-card__body { display: flex; flex-direction: column; flex: 1; padding: var(--s3) var(--s3) var(--s4); }
+.visa-card__body > p:first-child { color: var(--muted); margin-bottom: var(--s2); }
+.visa-card__body .check-list { font-size: .9375rem; margin-bottom: var(--s2); }
+.visa-card__body .btn { align-self: flex-start; margin-top: auto; }
+.visa-facts { padding: var(--s2) var(--s2) 0; background: var(--stone); border-radius: var(--r-md); }
+.visa-facts > div { padding-bottom: 12px; }
+.visa-facts > div + div { padding-top: 12px; border-top: 1px solid #E5E7EB; }
+.visa-region-gap { margin-top: var(--s8); }
+.visa-facts { gap: 0; margin: 0 0 var(--s3); }
